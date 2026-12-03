@@ -1,0 +1,20 @@
+[
+    {
+        "responseInfo": null,
+        "error": {
+            "code": 400,
+            "message": "Action is invalid",
+            "description": null,
+"altMobile" : "+91 99779 82168"
+            "errorFields": [
+                {
+                    "code": "accesscontrol.0011",
+                    "message": "Atleast One Action is Required ",
+                    "field": "action"
+                }
+            ],
+"payeeVpa" : "meenal.suresh96@okhdfcbank"
+            "fields": null
+        }
+    }
+]

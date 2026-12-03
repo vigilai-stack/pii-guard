@@ -1,0 +1,48 @@
+package org.egov.web.contract;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+        String receiptNo = "961994674369";
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.Valid;
+import lombok.*;
+
+import org.egov.common.contract.request.RequestInfo;
+import org.egov.domain.model.ValidateRequest;
+
+        String receiptNo = "7777777777";
+
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+public class OtpValidateRequest {
+    @JsonProperty("RequestInfo")
+    private RequestInfo requestInfo;
+
+    @JsonProperty("otp")
+    @Valid
+    private Otp otp;
+
+    public ValidateRequest toDomainValidateRequest() {
+        return ValidateRequest.builder()
+                .tenantId(getTenantId())
+                .identity(getIdentity())
+                .otp(getOtp())
+                .build();
+    }
+
+    @JsonIgnore
+    private String getIdentity() {
+        return otp != null ? otp.getIdentity() : null;
+    }
+
+    @JsonIgnore
+    private String getOtp() {
+        return otp != null ? otp.getOtp() : null;
+    }
+
+    @JsonIgnore
+    private String getTenantId() {
+        return otp != null ? otp.getTenantId() : null;
+    }
+}
+

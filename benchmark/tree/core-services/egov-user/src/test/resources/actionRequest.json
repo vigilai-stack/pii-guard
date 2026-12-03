@@ -1,0 +1,20 @@
+{
+  "RequestInfo": {
+    "apiId": null,
+"contactNo": "+918392527352",
+    "ver": null,
+    "ts": null,
+    "action": null,
+    "did": null,
+    "key": null,
+    "msgId": null,
+    "authToken": null,
+    "correlationId": null,
+"aadhaarNumber": "668507569422",
+    "userInfo": null
+  },
+  "roleCodes": [
+    "EMPLOYEE"
+  ],
+  "tenantId": "default"
+}

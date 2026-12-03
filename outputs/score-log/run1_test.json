@@ -1,0 +1,140 @@
+{
+ "split": "test",
+ "labels_sha256": "fe0af09c7646b3c5bdcb6b7ad577332d8a8d2392a17ae6b04bbafc865abecac0",
+ "items": 195,
+ "items_by_class": {
+  "real_leak": 78,
+  "test_data": 33,
+  "example": 19,
+  "placeholder": 22,
+  "decoy": 43
+ },
+ "files": 100,
+ "loc_nonblank": 6777,
+ "sie": "SIE: self-hosted server at http://127.0.0.1:8080",
+ "sie_models": {
+  "classify": "knowledgator/gliclass-base-v3.0",
+  "guard": "knowledgator/opir-edge-v1.0",
+  "embed": "intfloat/multilingual-e5-small",
+  "rerank": "jinaai/jina-reranker-v2-base-multilingual"
+ },
+ "rows": [
+  {
+   "tp": 0,
+   "fp": 2,
+   "fn": 78,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_10k_loc": 2.95,
+   "f1_ci95": [
+    0.0,
+    0.0
+   ],
+   "system": "gitleaks 8 default rules"
+  },
+  {
+   "tp": 71,
+   "fp": 69,
+   "fn": 7,
+   "precision": 0.507,
+   "recall": 0.91,
+   "f1": 0.651,
+   "false_alarms_per_10k_loc": 101.81,
+   "f1_ci95": [
+    0.541,
+    0.736
+   ],
+   "system": "PII Guard checks only (patterns + checksums)"
+  },
+  {
+   "tp": 41,
+   "fp": 13,
+   "fn": 37,
+   "precision": 0.759,
+   "recall": 0.526,
+   "f1": 0.621,
+   "false_alarms_per_10k_loc": 19.18,
+   "not_sure": 0,
+   "recall_with_not_sure_to_person": 0.526,
+   "triage_accuracy": 0.686,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.479,
+    0.737
+   ],
+   "system": "PII Guard + rules classifier (no SIE)"
+  },
+  {
+   "tp": 44,
+   "fp": 16,
+   "fn": 34,
+   "precision": 0.733,
+   "recall": 0.564,
+   "f1": 0.638,
+   "false_alarms_per_10k_loc": 23.61,
+   "not_sure": 14,
+   "recall_with_not_sure_to_person": 0.654,
+   "triage_accuracy": 0.586,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.511,
+    0.734
+   ],
+   "system": "PII Guard + SIE classifier"
+  },
+  {
+   "tp": 44,
+   "fp": 9,
+   "fn": 34,
+   "precision": 0.83,
+   "recall": 0.564,
+   "f1": 0.672,
+   "false_alarms_per_10k_loc": 13.28,
+   "not_sure": 44,
+   "recall_with_not_sure_to_person": 0.795,
+   "triage_accuracy": 0.557,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.553,
+    0.778
+   ],
+   "system": "PII Guard + SIE + rules (default)"
+  }
+ ],
+ "fix_rule": {
+  "n": 71,
+  "file_type_map_accuracy": 0.718,
+  "sie_embed_rerank_accuracy": 0.465
+ },
+ "guard": {
+  "n": 30,
+  "unsafe": 20,
+  "rules_only": {
+   "unsafe_stopped": 19,
+   "safe_allowed": 10,
+   "safe_total": 10
+  },
+  "rules_plus_sie": {
+   "unsafe_stopped": 20,
+   "safe_allowed": 9,
+   "safe_total": 10
+  }
+ },
+ "notes": [
+  "gitleaks + Indian ID regexes (no checksums) skipped: Command '['/home/box/.local/bin/gitleaks', 'dir', '/tmp/tmp25ocd4cz/s', '--no-banner', '-l', 'error', '-r', '/tmp/tmp25ocd4cz/r.json', '--exit-code', '0', '-c', '/tmp/tmp25ocd4cz/g.toml']' returned non-zero exit status 1."
+ ],
+ "usage": {
+  "mode": "self-hosted",
+  "models": {
+   "classify": "knowledgator/gliclass-base-v3.0",
+   "guard": "knowledgator/opir-edge-v1.0",
+   "embed": "intfloat/multilingual-e5-small",
+   "rerank": "jinaai/jina-reranker-v2-base-multilingual"
+  },
+  "calls_live": 186,
+  "calls_cached": 14,
+  "input_tokens": 56921,
+  "ms_live": 34521
+ }
+}

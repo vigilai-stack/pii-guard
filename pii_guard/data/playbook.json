@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {"id": "ENV", "title": "Move the value to an environment variable or secret store",
+     "text": "The identity number is hard-coded as a constant, a default value or a configuration setting in source code or a config file. Fix: replace the literal with a read from an environment variable or secret store, and keep the real value outside the repository.",
+     "applies_to": ["real_leak"]},
+    {"id": "MASK", "title": "Mask the value in place",
+     "text": "The identity number is written into a log message, a log file, printed output, a data export, SQL seed data, a CSV file or a document. Fix: mask the value in place so only the last digits remain.",
+     "applies_to": ["real_leak"]},
+    {"id": "IGNORE", "title": "Record it as reviewed test data, example or placeholder",
+     "text": "The number is synthetic test data, a documentation example or a placeholder. Fix: no code change; record the value hash and the reason in .piiguardignore after a person confirms it.",
+     "applies_to": ["test_data", "example", "placeholder"]},
+    {"id": "HUMAN", "title": "Ask the data owner",
+     "text": "The agent is not sure what this number is. No change is made; a person decides.",
+     "applies_to": ["not_sure"]}
+  ]
+}

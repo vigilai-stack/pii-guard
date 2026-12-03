@@ -1,0 +1,11 @@
+venv*/
+__pycache__/
+work/
+pii-guard-out/
+benchmark/sie-cache/
+.env
+*.env
+.pytest_cache/
+benchmark/sie-cache*/
+.pytest_cache/
+*.tmp

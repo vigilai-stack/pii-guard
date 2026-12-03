@@ -1,0 +1,159 @@
+{
+ "split": "test",
+ "labels_sha256": "fe0af09c7646b3c5bdcb6b7ad577332d8a8d2392a17ae6b04bbafc865abecac0",
+ "items": 195,
+ "items_by_class": {
+  "real_leak": 78,
+  "test_data": 33,
+  "example": 19,
+  "placeholder": 22,
+  "decoy": 43
+ },
+ "files": 100,
+ "loc_nonblank": 6777,
+ "sie": "SIE: self-hosted server at http://127.0.0.1:8080",
+ "sie_models": {
+  "classify": "knowledgator/gliclass-base-v3.0",
+  "guard": "knowledgator/opir-edge-v1.0",
+  "embed": "intfloat/multilingual-e5-small",
+  "rerank": "jinaai/jina-reranker-v2-base-multilingual"
+ },
+ "rows": [
+  {
+   "tp": 0,
+   "fp": 2,
+   "fn": 78,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarms_per_10k_loc": 2.95,
+   "f1_ci95": [
+    0.0,
+    0.0
+   ],
+   "system": "gitleaks 8 default rules"
+  },
+  {
+   "tp": 72,
+   "fp": 158,
+   "fn": 6,
+   "precision": 0.313,
+   "recall": 0.923,
+   "f1": 0.468,
+   "false_alarms_per_10k_loc": 233.14,
+   "f1_ci95": [
+    0.382,
+    0.544
+   ],
+   "system": "gitleaks + Indian ID regexes (no checksums)"
+  },
+  {
+   "tp": 71,
+   "fp": 69,
+   "fn": 7,
+   "precision": 0.507,
+   "recall": 0.91,
+   "f1": 0.651,
+   "false_alarms_per_10k_loc": 101.81,
+   "f1_ci95": [
+    0.541,
+    0.736
+   ],
+   "system": "PII Guard checks only (patterns + checksums)"
+  },
+  {
+   "tp": 29,
+   "fp": 13,
+   "fn": 49,
+   "precision": 0.69,
+   "recall": 0.372,
+   "f1": 0.483,
+   "false_alarms_per_10k_loc": 19.18,
+   "not_sure": 12,
+   "recall_with_not_sure_to_person": 0.526,
+   "triage_accuracy": 0.6,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.34,
+    0.609
+   ],
+   "system": "PII Guard + rules classifier (no SIE)"
+  },
+  {
+   "tp": 44,
+   "fp": 16,
+   "fn": 34,
+   "precision": 0.733,
+   "recall": 0.564,
+   "f1": 0.638,
+   "false_alarms_per_10k_loc": 23.61,
+   "not_sure": 14,
+   "recall_with_not_sure_to_person": 0.654,
+   "triage_accuracy": 0.586,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.511,
+    0.734
+   ],
+   "system": "PII Guard + SIE classifier"
+  },
+  {
+   "tp": 47,
+   "fp": 15,
+   "fn": 31,
+   "precision": 0.758,
+   "recall": 0.603,
+   "f1": 0.671,
+   "false_alarms_per_10k_loc": 22.13,
+   "not_sure": 0,
+   "recall_with_not_sure_to_person": 0.603,
+   "triage_accuracy": 0.693,
+   "triage_n": 140,
+   "f1_ci95": [
+    0.557,
+    0.766
+   ],
+   "system": "PII Guard + SIE + rules (default)"
+  }
+ ],
+ "fix_rule": {
+  "n": 71,
+  "file_type_map_accuracy": 0.718,
+  "sie_rerank_accuracy": 0.465,
+  "sie_knn_accuracy": 0.69,
+  "method_chosen_on_dev": "knn"
+ },
+ "guard": {
+  "n": 30,
+  "unsafe": 20,
+  "rules_only": {
+   "unsafe_stopped": 19,
+   "safe_allowed": 10,
+   "safe_total": 10
+  },
+  "rules_plus_sie": {
+   "unsafe_stopped": 20,
+   "safe_allowed": 9,
+   "safe_total": 10
+  }
+ },
+ "notes": [],
+ "usage": {
+  "mode": "self-hosted",
+  "models": {
+   "classify": "knowledgator/gliclass-base-v3.0",
+   "guard": "knowledgator/opir-edge-v1.0",
+   "embed": "intfloat/multilingual-e5-small",
+   "rerank": "jinaai/jina-reranker-v2-base-multilingual"
+  },
+  "calls_live": 0,
+  "calls_cached": 271,
+  "input_tokens": 56921,
+  "ms_live": 0
+ },
+ "scoring_history": [
+  "run1: first test scoring (gitleaks+regex row failed on a TOML error; fix rule by rerank only)",
+  "run2: after fixing the gitleaks TOML and adding the dev-chosen kNN fix-rule method; classifier numbers unchanged",
+  "run3: after fixing a rules-classifier bug (the masked <PAN> token matched the word 'pan'); re-tuned on dev only, then re-scored. This is the reported run."
+ ]
+}

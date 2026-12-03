@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-guard"
+version = "0.2.0"
+description = "Finds leaked Indian identity numbers in code, sorts real leaks from test data, and fixes them with a person approving."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sangeeta Sinha", email = "sangeeta@vigilaisolutions.com" }]
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6", "uvicorn==0.34.0", "httpx==0.28.1", "PyYAML==6.0.2", "javalang==0.13.0",
+]
+
+[project.scripts]
+pii-guard = "pii_guard.cli:main"
+
+[tool.setuptools]
+packages = ["pii_guard"]
+
+[tool.setuptools.package-data]
+pii_guard = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

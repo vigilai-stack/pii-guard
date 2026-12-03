@@ -1,0 +1,90 @@
+{
+  "case": "case2-js-mobile-in-log",
+  "file": "core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js",
+  "sie": "SIE: self-hosted server at http://127.0.0.1:8080",
+  "steps": [
+    {
+      "step": "detect",
+      "kind": "phone",
+      "masked": "+91-XXXXX-3186",
+      "line": 45,
+      "reason": "10 digits starting 6 to 9",
+      "label": "test_data",
+      "confidence": 0.601,
+      "classify_reason": "SIE+rules: p=0.60"
+    },
+    {
+      "step": "person_overruled",
+      "was": "test_data",
+      "now": "real_leak"
+    },
+    {
+      "step": "choose_fix",
+      "rule": "ENV",
+      "how": "sie-knn",
+      "scores": {
+        "ENV": 3.608,
+        "MASK": 0.903
+      }
+    },
+    {
+      "step": "propose",
+      "rule": "ENV",
+      "note": "set PII_PHONE_F2A59F in the environment or secret store",
+      "diff": "--- a/core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js\n+++ b/core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js\n@@ -44,2 +44,2 @@\n \t\t\t}\n-console.log(\"sms fallback sent to mobile\", \"<PHONE>\");\n+console.log(\"sms fallback sent to mobile\", process.env.PII_PHONE_F2A59F);"
+    },
+    {
+      "step": "checks",
+      "results": [
+        {
+          "name": "syntax",
+          "ok": true,
+          "detail": "node --check ok"
+        },
+        {
+          "name": "rescan_file",
+          "ok": true,
+          "detail": "value gone from core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+        },
+        {
+          "name": "structure",
+          "ok": true,
+          "detail": "line count unchanged"
+        },
+        {
+          "name": "rescan_tree",
+          "ok": true,
+          "detail": "no new findings"
+        },
+        {
+          "name": "diff_scope",
+          "ok": true,
+          "detail": "changed: core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+        }
+      ]
+    },
+    {
+      "step": "commit",
+      "commit": "ddeba2c",
+      "branch": "pii-guard/case2-js-mobile-in-log"
+    },
+    {
+      "step": "history",
+      "detail": "value is still in 1 earlier commit(s)",
+      "purge": {
+        "status": "blocked",
+        "reasons": [
+          "force flag",
+          "rewrites git history"
+        ],
+        "command_for_human": "git filter-repo --replace-text <file-listing-the-value> --force   # a person runs this, after a backup; then every clone re-clones",
+        "note": "Back up first. Everyone with a clone must re-clone after the purge."
+      }
+    }
+  ],
+  "worktree": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case2-js-mobile-in-log",
+  "backend": "hybrid (self-hosted)",
+  "commit": "ddeba2c",
+  "pr_draft": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/case2-js-mobile-in-log_PR.md",
+  "outcome": "FIXED_AND_VERIFIED"
+}

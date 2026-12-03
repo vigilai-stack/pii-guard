@@ -1,0 +1,84 @@
+{
+  "case": "case3-config-upi-id",
+  "file": "accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties",
+  "sie": "SIE: Serverless at https://api.superlinked.com (key from SIE_API_KEY)",
+  "steps": [
+    {
+      "step": "detect",
+      "kind": "upi",
+      "masked": "r***@okaxis",
+      "line": 4,
+      "reason": "known bank handle okaxis",
+      "label": "real_leak",
+      "confidence": 0.436,
+      "classify_reason": "SIE+rules: p=0.44"
+    },
+    {
+      "step": "choose_fix",
+      "rule": "ENV",
+      "how": "sie-knn",
+      "scores": {
+        "ENV": 3.249
+      }
+    },
+    {
+      "step": "propose",
+      "rule": "ENV",
+      "note": "set PII_UPI_962371 in the environment or secret store",
+      "diff": "--- a/accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties\n+++ b/accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties\n@@ -3,2 +3,2 @@\n \n-egov.payment.refund.default.payee.vpa=<UPI>\n+egov.payment.refund.default.payee.vpa=${PII_UPI_962371}"
+    },
+    {
+      "step": "checks",
+      "results": [
+        {
+          "name": "syntax",
+          "ok": true,
+          "detail": "properties parse ok"
+        },
+        {
+          "name": "rescan_file",
+          "ok": true,
+          "detail": "value gone from accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+        },
+        {
+          "name": "structure",
+          "ok": true,
+          "detail": "line count unchanged"
+        },
+        {
+          "name": "rescan_tree",
+          "ok": true,
+          "detail": "no new findings"
+        },
+        {
+          "name": "diff_scope",
+          "ok": true,
+          "detail": "changed: accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+        }
+      ]
+    },
+    {
+      "step": "commit",
+      "commit": "9ebd2c1",
+      "branch": "pii-guard/case3-config-upi-id"
+    },
+    {
+      "step": "history",
+      "detail": "value is still in 1 earlier commit(s)",
+      "purge": {
+        "status": "blocked",
+        "reasons": [
+          "force flag",
+          "rewrites git history"
+        ],
+        "command_for_human": "git filter-repo --replace-text <file-listing-the-value> --force   # a person runs this, after a backup; then every clone re-clones",
+        "note": "Back up first. Everyone with a clone must re-clone after the purge."
+      }
+    }
+  ],
+  "worktree": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case3-config-upi-id",
+  "backend": "hybrid (serverless)",
+  "commit": "9ebd2c1",
+  "pr_draft": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/case3-config-upi-id_PR.md",
+  "outcome": "FIXED_AND_VERIFIED"
+}

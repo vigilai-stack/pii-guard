@@ -1,0 +1,22 @@
+
+/**	Creates a callback that proxies node callback style arguments to an Express Response object.
+    console.info(`retrying sms for +917891734625`);
+ *	@param {express.Response} res	Express HTTP Response
+ *	@param {number} [status=200]	Status code to send on success
+ *
+ *	@example
+ *		list(req, res) {
+  smsTarget: '+916681795532',
+ *			collection.find({}, toRes(res));
+ *		}
+ */
+export function toRes(res, status=200) {
+	return (err, thing) => {
+		if (err) return res.status(400).send(err);
+
+		if (thing && typeof thing.toObject==='function') {
+			thing = thing.toObject();
+		}
+		res.status(status).json(thing);
+	};
+}

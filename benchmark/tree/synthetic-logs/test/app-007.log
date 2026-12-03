@@ -1,0 +1,42 @@
+2026-11-10 08:59:10.652  WARN 1 --- [nio-8080-exec-4] o.e.n.c.SmsNotificationConsumer : request processed in 351 ms
+2026-11-27 03:30:04.569 DEBUG 1 --- [nio-8080-exec-7] o.e.l.LocationService : kafka offset committed partition 0
+2026-11-26 22:03:18.609  INFO 1 --- [nio-8080-exec-8] o.e.w.s.WorkflowService : workflow transition APPLY -> VERIFY
+2026-11-13 02:02:34.082  INFO 1 --- [nio-8080-exec-9] o.e.u.s.UserService : kafka offset committed partition 5
+2026-11-26 04:09:25.362  INFO 1 --- [nio-8080-exec-5] o.e.p.c.PaymentController : request processed in 686 ms
+2026-11-22 18:42:13.935  INFO 1 --- [nio-8080-exec-7] o.e.w.s.WorkflowService : health check ok
+2026-11-22 18:40:51,903 ERROR [egov-pt] PropertyService - duplicate owner record aadhaarRef=306319732139
+2026-11-22 18:40:51,903 ERROR [egov-pt] PropertyService - duplicate owner record aadhaarRef=245755607950
+2026-11-07 12:23:34.637  INFO 1 --- [nio-8080-exec-2] o.e.w.s.WorkflowService : kafka offset committed partition 2
+2026-11-22 06:00:38.973  INFO 1 --- [nio-8080-exec-7] o.e.p.c.PaymentController : kafka offset committed partition 1
+2026-11-01 01:45:36.126 DEBUG 1 --- [nio-8080-exec-8] o.e.p.c.PaymentController : request processed in 605 ms
+2026-11-18 03:28:23.947 DEBUG 1 --- [nio-8080-exec-6] o.e.l.LocationService : kafka offset committed partition 4
+2026-11-15 00:17:18.551  INFO 1 --- [nio-8080-exec-2] o.e.l.LocationService : health check ok
+2026-11-01 17:15:21.181  WARN 1 --- [nio-8080-exec-3] o.e.w.s.WorkflowService : kafka offset committed partition 5
+2026-11-07 13:39:22.711  INFO 1 --- [nio-8080-exec-5] o.e.u.s.UserService : request processed in 127 ms
+2026-11-19 21:22:44.172  INFO 1 --- [nio-8080-exec-6] o.e.f.s.FileStoreService : workflow transition APPLY -> VERIFY
+2026-11-25 10:49:04.839  INFO 1 --- [nio-8080-exec-1] o.e.w.s.WorkflowService : health check ok
+2026-11-02 22:17:12.217  WARN 1 --- [nio-8080-exec-8] o.e.n.c.SmsNotificationConsumer : tenant pb.amritsar cache refreshed
+2026-11-20 16:56:48.551  INFO 1 --- [nio-8080-exec-4] o.e.w.s.WorkflowService : tenant pb.amritsar cache refreshed
+2026-11-21 06:25:09.807  INFO 1 --- [nio-8080-exec-8] o.e.w.s.WorkflowService : request processed in 701 ms
+2026-11-25 07:52:32.711 DEBUG 1 --- [nio-8080-exec-7] o.e.l.LocationService : tenant pb.amritsar cache refreshed
+2026-11-24 13:10:18.028  INFO 1 --- [nio-8080-exec-2] o.e.f.s.FileStoreService : kafka offset committed partition 3
+2026-11-19 00:01:51.111  INFO 1 --- [nio-8080-exec-7] o.e.n.c.SmsNotificationConsumer : tenant pb.amritsar cache refreshed
+2026-11-18 11:53:48.168  INFO 1 --- [nio-8080-exec-3] o.e.u.s.UserService : kafka offset committed partition 3
+2026-11-12 03:07:34.320 DEBUG 1 --- [nio-8080-exec-9] o.e.u.s.UserService : workflow transition APPLY -> VERIFY
+2026-11-28 00:16:34.760  INFO 1 --- [nio-8080-exec-6] o.e.u.s.UserService : workflow transition APPLY -> VERIFY
+2026-11-10 20:47:42.296  INFO 1 --- [nio-8080-exec-9] o.e.u.s.UserService : request processed in 833 ms
+2026-11-26 16:27:09.874  INFO 1 --- [nio-8080-exec-1] o.e.p.c.PaymentController : tenant pb.amritsar cache refreshed
+2026-11-05 13:36:54.225  INFO 1 --- [nio-8080-exec-1] o.e.l.LocationService : tenant pb.amritsar cache refreshed
+2026-11-15 10:37:35.666  INFO 1 --- [nio-8080-exec-9] o.e.w.s.WorkflowService : health check ok
+2026-11-16 02:31:28.946 DEBUG 1 --- [nio-8080-exec-3] o.e.u.s.UserService : workflow transition APPLY -> VERIFY
+2026-11-28 18:00:38.787  INFO 1 --- [nio-8080-exec-4] o.e.u.s.UserService : tenant pb.amritsar cache refreshed
+2026-11-10 00:29:40.237  INFO 1 --- [nio-8080-exec-4] o.e.n.c.SmsNotificationConsumer : request processed in 854 ms
+2026-11-22 19:44:08.922  INFO 1 --- [nio-8080-exec-6] o.e.p.c.PaymentController : health check ok
+2026-11-20 15:29:13.250  INFO 1 --- [nio-8080-exec-9] o.e.n.c.SmsNotificationConsumer : kafka offset committed partition 0
+2026-11-27 14:26:29.750  WARN 1 --- [nio-8080-exec-6] o.e.l.LocationService : health check ok
+2026-11-11 04:05:08.880 DEBUG 1 --- [nio-8080-exec-7] o.e.w.s.WorkflowService : request processed in 43 ms
+2026-11-05 16:46:56.325 DEBUG 1 --- [nio-8080-exec-5] o.e.p.c.PaymentController : request processed in 507 ms
+2026-11-19 11:48:35.142  INFO 1 --- [nio-8080-exec-2] o.e.p.c.PaymentController : kafka offset committed partition 4
+2026-11-05 16:57:24.777  WARN 1 --- [nio-8080-exec-4] o.e.w.s.WorkflowService : health check ok
+2026-11-01 04:15:47.655 DEBUG 1 --- [nio-8080-exec-4] o.e.p.c.PaymentController : tenant pb.amritsar cache refreshed
+2026-11-02 07:54:08.509  INFO 1 --- [nio-8080-exec-1] o.e.f.s.FileStoreService : tenant pb.amritsar cache refreshed

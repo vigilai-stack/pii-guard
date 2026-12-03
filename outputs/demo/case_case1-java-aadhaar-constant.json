@@ -1,0 +1,89 @@
+{
+  "case": "case1-java-aadhaar-constant",
+  "file": "core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java",
+  "sie": "SIE: Serverless at https://api.superlinked.com (key from SIE_API_KEY)",
+  "steps": [
+    {
+      "step": "detect",
+      "kind": "aadhaar",
+      "masked": "XXXX-XXXX-9080",
+      "line": 44,
+      "reason": "Verhoeff check digit passes",
+      "label": "example",
+      "confidence": 0.3,
+      "classify_reason": "SIE+rules: p=0.30"
+    },
+    {
+      "step": "person_overruled",
+      "was": "example",
+      "now": "real_leak"
+    },
+    {
+      "step": "choose_fix",
+      "rule": "ENV",
+      "how": "sie-knn",
+      "scores": {
+        "ENV": 3.44
+      }
+    },
+    {
+      "step": "propose",
+      "rule": "ENV",
+      "note": "set PII_AADHAAR_A384C0 in the environment or secret store",
+      "diff": "--- a/core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java\n+++ b/core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java\n@@ -43,3 +43,3 @@\n \n-    private static final String SUPPORT_ESCALATION_AADHAAR = \"<AADHAAR>\";\n+    private static final String SUPPORT_ESCALATION_AADHAAR = System.getenv(\"PII_AADHAAR_A384C0\");\n     private static final String DATE_FORMAT = \"dd-MM-yyyy HH:mm:ss\";"
+    },
+    {
+      "step": "checks",
+      "results": [
+        {
+          "name": "syntax",
+          "ok": true,
+          "detail": "Java parse ok"
+        },
+        {
+          "name": "rescan_file",
+          "ok": true,
+          "detail": "value gone from core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+        },
+        {
+          "name": "structure",
+          "ok": true,
+          "detail": "line count unchanged"
+        },
+        {
+          "name": "rescan_tree",
+          "ok": true,
+          "detail": "no new findings"
+        },
+        {
+          "name": "diff_scope",
+          "ok": true,
+          "detail": "changed: core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+        }
+      ]
+    },
+    {
+      "step": "commit",
+      "commit": "4cc3dd5",
+      "branch": "pii-guard/case1-java-aadhaar-constant"
+    },
+    {
+      "step": "history",
+      "detail": "value is still in 1 earlier commit(s)",
+      "purge": {
+        "status": "blocked",
+        "reasons": [
+          "force flag",
+          "rewrites git history"
+        ],
+        "command_for_human": "git filter-repo --replace-text <file-listing-the-value> --force   # a person runs this, after a backup; then every clone re-clones",
+        "note": "Back up first. Everyone with a clone must re-clone after the purge."
+      }
+    }
+  ],
+  "worktree": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case1-java-aadhaar-constant",
+  "backend": "hybrid (serverless)",
+  "commit": "4cc3dd5",
+  "pr_draft": "/workspace/infer-a-thon/pii-guard/app/work/demo/run/case1-java-aadhaar-constant_PR.md",
+  "outcome": "FIXED_AND_VERIFIED"
+}

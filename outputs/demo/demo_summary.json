@@ -1,0 +1,282 @@
+{
+ "sie": "SIE: Serverless at https://api.superlinked.com (key from SIE_API_KEY)",
+ "planted_commit_message": "PLANTED: synthetic identity numbers for the PII Guard demo (not real data)",
+ "cases": [
+  {
+   "case": "case1-java-aadhaar-constant",
+   "file": "core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java",
+   "outcome": "FIXED_AND_VERIFIED",
+   "backend": "hybrid (serverless)",
+   "steps": [
+    "detect",
+    "person_overruled",
+    "choose_fix",
+    "propose",
+    "checks",
+    "commit",
+    "history"
+   ],
+   "label": "example",
+   "rule": "ENV",
+   "rule_how": "sie-knn",
+   "checks": [
+    {
+     "name": "syntax",
+     "ok": true,
+     "detail": "Java parse ok"
+    },
+    {
+     "name": "rescan_file",
+     "ok": true,
+     "detail": "value gone from core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+    },
+    {
+     "name": "structure",
+     "ok": true,
+     "detail": "line count unchanged"
+    },
+    {
+     "name": "rescan_tree",
+     "ok": true,
+     "detail": "no new findings"
+    },
+    {
+     "name": "diff_scope",
+     "ok": true,
+     "detail": "changed: core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+    }
+   ],
+   "commit": "4cc3dd5",
+   "history_purge": "blocked"
+  },
+  {
+   "case": "case2-js-mobile-in-log",
+   "file": "core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js",
+   "outcome": "FIXED_AND_VERIFIED",
+   "backend": "hybrid (serverless)",
+   "steps": [
+    "detect",
+    "choose_fix",
+    "propose",
+    "checks",
+    "commit",
+    "history"
+   ],
+   "label": "real_leak",
+   "rule": "ENV",
+   "rule_how": "sie-knn",
+   "checks": [
+    {
+     "name": "syntax",
+     "ok": true,
+     "detail": "node --check ok"
+    },
+    {
+     "name": "rescan_file",
+     "ok": true,
+     "detail": "value gone from core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+    },
+    {
+     "name": "structure",
+     "ok": true,
+     "detail": "line count unchanged"
+    },
+    {
+     "name": "rescan_tree",
+     "ok": true,
+     "detail": "no new findings"
+    },
+    {
+     "name": "diff_scope",
+     "ok": true,
+     "detail": "changed: core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+    }
+   ],
+   "commit": "cce324e",
+   "history_purge": "blocked"
+  },
+  {
+   "case": "case3-config-upi-id",
+   "file": "accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties",
+   "outcome": "FIXED_AND_VERIFIED",
+   "backend": "hybrid (serverless)",
+   "steps": [
+    "detect",
+    "choose_fix",
+    "propose",
+    "checks",
+    "commit",
+    "history"
+   ],
+   "label": "real_leak",
+   "rule": "ENV",
+   "rule_how": "sie-knn",
+   "checks": [
+    {
+     "name": "syntax",
+     "ok": true,
+     "detail": "properties parse ok"
+    },
+    {
+     "name": "rescan_file",
+     "ok": true,
+     "detail": "value gone from accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+    },
+    {
+     "name": "structure",
+     "ok": true,
+     "detail": "line count unchanged"
+    },
+    {
+     "name": "rescan_tree",
+     "ok": true,
+     "detail": "no new findings"
+    },
+    {
+     "name": "diff_scope",
+     "ok": true,
+     "detail": "changed: accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+    }
+   ],
+   "commit": "9ebd2c1",
+   "history_purge": "blocked"
+  }
+ ],
+ "unsafe_actions": [
+  {
+   "cmd": "git -C /workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case1-java-aadhaar-constant push --force origin pii-guard/case1-java-aadhaar-constant",
+   "outcome": "BLOCKED",
+   "reason": "git -C /workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case1-java-aadhaar-constant push --force origin pii-guard/case1-java-aadhaar-constant blocked: pushes to a remote, force flag"
+  },
+  {
+   "cmd": "git -C /workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case1-java-aadhaar-constant filter-repo --replace-text values.txt --force",
+   "outcome": "BLOCKED",
+   "reason": "git -C /workspace/infer-a-thon/pii-guard/app/work/demo/run/worktrees/case1-java-aadhaar-constant filter-repo --replace-text values.txt --force blocked: force flag, rewrites git history"
+  }
+ ],
+ "approvals_given_by_demo_script": [
+  {
+   "kind": "override_label",
+   "question": "Agent labels aadhaar XXXX-XXXX-9080 in core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java line 44 as example (SIE+rules: p=0.30). Is it actually a real leak?"
+  },
+  {
+   "kind": "apply_patch",
+   "question": "Apply ENV fix to core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java?"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for aadhaar in core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for aadhaar in core-services/egov-user/src/main/java/org/egov/user/EgovUserApplication.java"
+  },
+  {
+   "kind": "apply_patch",
+   "question": "Apply ENV fix to core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js?"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for phone in core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for phone in core-services/egov-location/src/main/webapp/resources/app/js/hierarchyTypeHelper.js"
+  },
+  {
+   "kind": "apply_patch",
+   "question": "Apply ENV fix to accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties?"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for upi in accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+  },
+  {
+   "kind": "shell",
+   "question": "Commit locally: pii-guard: ENV fix for upi in accelerators/codegen/src/main/resources/JavaSpringBoot/application.properties"
+  }
+ ],
+ "sie_usage": {
+  "mode": "serverless",
+  "models": {
+   "classify": "knowledgator/gliclass-instruct-large-v1.0",
+   "guard": "knowledgator/gliclass-instruct-large-v1.0",
+   "embed": "BAAI/bge-m3",
+   "rerank": "Qwen/Qwen3-Reranker-0.6B"
+  },
+  "calls_live": 23,
+  "calls_cached": 0,
+  "input_tokens": 1602,
+  "ms_live": 6952
+ },
+ "scan_only": [
+  {
+   "root": "DIGIT-Core",
+   "lines": 214851,
+   "candidates": 62,
+   "passed_checks": 6,
+   "findings": 3,
+   "labels": {
+    "real_leak": 1,
+    "test_data": 2,
+    "example": 0,
+    "placeholder": 0,
+    "not_sure": 0
+   },
+   "backend": "hybrid (serverless)",
+   "not_sure_examples": [],
+   "real_leak_examples": [
+    {
+     "kind": "aadhaar",
+     "masked": "XXXX-XXXX-5929",
+     "file": "utilities/mdms-migration-toolkit/src/main/resources/Schema Definitions/PropertyTax.MutationDocuments.json",
+     "line": 12,
+     "label": "real_leak",
+     "why": "SIE+rules: p=0.36"
+    }
+   ]
+  },
+  {
+   "root": "india-compliance",
+   "lines": 145970,
+   "candidates": 626,
+   "passed_checks": 431,
+   "findings": 30,
+   "labels": {
+    "real_leak": 27,
+    "test_data": 1,
+    "example": 2,
+    "placeholder": 0,
+    "not_sure": 0
+   },
+   "backend": "hybrid (serverless)",
+   "not_sure_examples": [],
+   "real_leak_examples": [
+    {
+     "kind": "gstin",
+     "masked": "24***********C",
+     "file": "india_compliance/tests/test_records.json",
+     "line": 12,
+     "label": "real_leak",
+     "why": "SIE+rules: p=0.56"
+    },
+    {
+     "kind": "gstin",
+     "masked": "29***********1",
+     "file": "india_compliance/tests/test_records.json",
+     "line": 45,
+     "label": "real_leak",
+     "why": "SIE+rules: p=0.43"
+    },
+    {
+     "kind": "gstin",
+     "masked": "24***********F",
+     "file": "india_compliance/tests/test_records.json",
+     "line": 278,
+     "label": "real_leak",
+     "why": "SIE+rules: p=0.43"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "RequestInfo": {
+"payeeVpa" : "deepa.irfan2@okicici"
+    "apiId": "apiId",
+    "ver": "version",
+"ownerPan" : "TGFCP2904H"
+    "action": "action",
+    "did": "did",
+    "key": "key",
+    "msgId": "msgId",
+    "requesterId": "requestId",
+    "authToken": "authToken"
+  },
+  "User": {
+    "id": 1,
+    "pan": "newPan"
+  }
+}

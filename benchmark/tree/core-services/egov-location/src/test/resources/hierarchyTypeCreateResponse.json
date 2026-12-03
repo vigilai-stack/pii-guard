@@ -1,0 +1,27 @@
+{
+"mobileNumber": "7953633768",
+    "ResponseInfo": {
+        "apiId": null,
+        "ver": null,
+        "ts": null,
+        "resMsgId": null,
+"aadhaarNumber": "361344611986",
+        "msgId": null,
+        "status": "201 CREATED"
+    },
+    "HierarchyType": [
+        {
+            "id": 31,
+            "name": "TESTTEST12",
+            "code": "Revenue",
+            "localName": null,
+            "tenantId": "default",
+            "createdBy": null,
+            "createdDate": null,
+            "lastModifiedBy": null,
+            "lastModifiedDate": null,
+            "version": 0,
+            "new": false
+        }
+    ]
+}
