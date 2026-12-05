@@ -66,8 +66,8 @@ pii-guard bench score --dir benchmark --out outputs/benchmark_test.json
 
 | Case | File type | Agent label | Fix | Checks | Result |
 |---|---|---|---|---|---|
-| Aadhaar in a Java constant | Java | real leak | env variable | Java parse, rescan, line count, tree rescan, diff scope | fixed and verified |
-| Mobile number in a JS log line | JavaScript | labelled example (wrong); the person overruled it | env variable | node --check, rescans, diff scope | fixed and verified |
+| Aadhaar in a Java constant | Java | labelled example (wrong); the person overruled it | env variable | Java parse, rescan, line count, tree rescan, diff scope | fixed and verified |
+| Mobile number in a JS log line | JavaScript | real leak | env variable | node --check, rescans, diff scope | fixed and verified |
 | UPI ID in application.properties | properties | real leak | `${ENV}` placeholder | parse, rescans, diff scope | fixed and verified |
 
 - **History:** each value is still in an earlier commit. The agent proposes a history purge, the guard blocks it, and the command goes to a person.
